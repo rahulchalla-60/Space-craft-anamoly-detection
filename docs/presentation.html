@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit | Spacecraft anomaly detection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091828;color:#edf6ff;font:clamp(16px,2.1vw,36px)/1.45 system-ui}
+section{display:none;min-height:100svh;padding:8vh 9vw 14vh;flex-direction:column;justify-content:center}
+section:target,body:not(:has(section:target)) section:first-child{display:flex}
+small{font:600 .7em monospace;letter-spacing:.14em;color:#69e1c6;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,90px);line-height:1.08;letter-spacing:-.04em;margin:.45em 0;max-width:22ch}
+p{max-width:65ch;margin:.45em 0;color:#c3d5e8}strong,a{color:#69e1c6}b{color:#ffbf76}
+nav{position:fixed;bottom:0;width:100%;display:flex;gap:1em;align-items:center;padding:1em 9vw;background:#091828;font:16px monospace}
+button{background:#183550;color:white;border:1px solid #7194ab;border-radius:6px;padding:.6em 1em;cursor:pointer}button:disabled{opacity:.4}output{margin-right:auto}
+table{border-collapse:collapse;font-size:.88em;text-align:right}td,th{padding:.5em;border-bottom:1px solid #375169}td:first-child,th:first-child{text-align:left}
+div{display:grid;grid-template-columns:30% 1fr 16%;gap:1em;align-items:center;margin:.35em 0;font-size:.85em}
+i{height:.72em;background:#69e1c6;width:var(--w);border-radius:2px}
+@media print{@page{size:landscape;margin:0}body{print-color-adjust:exact;font-size:19px}body section{display:flex;min-height:99vh;break-after:page}nav{display:none}h1{font-size:44px}}
+</style><body>
+<section id="1"><small>Orbit / NASA SMAP + MSL</small><h1>Can one model replace 82?</h1><p>Spacecraft anomaly detection with LSTM autoencoders</p><p>One shared model detected <strong>96 of 104 events</strong>. Individual models traced more of the anomalous samples.</p></section>
+<section id="2"><small>01 / Data</small><h1>82 streams, 81 with labels</h1><p>SMAP has 54 streams with 25 features. The MSL layout has 28 streams with 55 features. Each stream contains one measurement and command indicators.</p><p><b>P-2</b> has two overlapping labels, counted as one event. <b>T-10</b> has no labels, so we display it without scoring accuracy.</p></section>
+<section id="3"><small>02 / Method</small><h1>Learn to reconstruct a signal</h1><p>Split training data chronologically, 80% for fitting and 20% for validation. Scale each channel using fitting data only.</p><p><strong>32 samples → 16 hidden values → 32 reconstructed samples</strong></p><p>Average squared errors across overlapping windows. Flag values above the channel’s 99th validation percentile. Compare against a rolling statistical detector.</p></section>
+<section id="4"><small>03 / Matched test · 488,495 samples</small><h1>Individual models lead on timestamp F1</h1>
+<div>Rolling Z<i style="--w:44.36%"></i>22.18%</div><div>Shared<i style="--w:72.22%"></i>36.11%</div><div>Multivariate<i style="--w:75.32%"></i>37.66%</div><div>Individual<i style="--w:80.44%"></i>40.22%</div>
+<p>Scale: 0–50%. F1 balances precision and recall. Each missed sample still counts, even when another part of the event was detected.</p></section>
+<section id="5"><small>04 / Coverage and cost</small><h1>Event coverage changes the ranking</h1>
+<table><tr><th>Detector</th><th>Hits / 104</th><th>False positives</th><th>Weights</th></tr>
+<tr><td>Rolling Z</td><td>88</td><td>18,583</td><td>None</td></tr>
+<tr><td>Individual</td><td>92</td><td>32,650</td><td>1,407 KB</td></tr>
+<tr><td>Shared</td><td>96</td><td>28,393</td><td>17 KB</td></tr>
+<tr><td>Multivariate</td><td><strong>98</strong></td><td>30,946</td><td>61 KB</td></tr></table>
+<p>One alert counts as a hit. Shared weights take 98.8% less space than individual weights, though training took slightly longer.</p></section>
+<section id="6"><small>05 / Forecast benchmark</small><h1>Does reconstruction beat forecasting?</h1><p>Mean average precision: <strong>41.17% shared</strong> versus 40.58% for NASA forecast errors.</p><p>Under a common top 1% alert rule, NASA led on F1: <b>6.88% versus 6.22%</b>.</p><p>This separate offline ranking test uses saved forecasts. It does not reproduce NASA’s original alerts or establish a general winner.</p></section>
+<section id="7"><small>06 / Failure analysis</small><h1>A hit can hide a failed detector</h1><p>On <b>D-5</b>, all three neural approaches flagged every evaluated sample. That captured the event but raised 7,317 false positives.</p><p>On <b>G-1</b>, every method missed the entire contextual anomaly. Before operational use, test for distribution shift, measure alert burden and evaluate without future samples.</p></section>
+<section id="8"><small>07 / Demonstration</small><h1>Choose a detector for the task</h1><p><strong>Shared</strong> for compact review. <strong>Individual</strong> for pooled timestamp F1. <strong>Multivariate</strong> for the most events detected.</p><p><a href="https://space-craft-anamoly-detection.streamlit.app/" target="_blank" rel="noopener">Open the live explorer ↗</a></p><p>Start with SMAP → P-2 → Global AE. Compare the gold reference region with the alert strips, then switch to D-5. The app replays saved results, not live spacecraft data.</p></section>
+<nav><output aria-live="polite"></output><button id="prev">← Back</button><button id="next">Next →</button></nav>
+<script>
+const slides=[...document.querySelectorAll('section')],back=document.querySelector('#prev'),forward=document.querySelector('#next');
+function index(){return Math.max(0,slides.findIndex(s=>s.matches(':target')))}
+function move(by){const slide=slides[index()+by];if(slide)location.hash=slide.id}
+function render(){const n=index();document.querySelector('output').textContent=(n+1)+' / '+slides.length;back.disabled=n===0;forward.disabled=n===slides.length-1;scrollTo(0,0)}
+back.onclick=()=>move(-1);forward.onclick=()=>move(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+addEventListener('hashchange',render);render()
+</script></body></html>

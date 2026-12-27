@@ -29,8 +29,8 @@ Status: Completed.
 - [x] Create `requirements.txt`.
 - [x] Create project directory structure.
 - [x] Download and organize NASA SMAP/MSL dataset.
-- [ ] Verify dependencies and record environment versions.
-- [ ] Add a README describing the project.
+- [x] Verify dependencies and record environment versions.
+- [x] Add a README describing the project.
 
 **Deliverable:** Reproducible project environment.
 
@@ -254,18 +254,21 @@ See the [comparison report](artifacts/reports/phase5_comparison.md) and [matched
 - [x] Highlight detected anomaly intervals.
 - [x] Display evaluation metrics.
 
+- [x] Compare model predictions.
+
 [Local dashboard and inference guide](artifacts/reports/phase6_usage.md)
-- [ ] Compare model predictions.
 
-### 3. Final documentation
+# Phase 7: Final documentation
 
-- [ ] Document system architecture.
-- [ ] Document model architectures.
-- [ ] Document preprocessing.
-- [ ] Document experimental methodology.
-- [ ] Document evaluation results.
-- [ ] Record limitations and future improvements.
-- [ ] Prepare final project presentation.
+- [x] Document system architecture.
+- [x] Document model architectures.
+- [x] Document preprocessing.
+- [x] Document experimental methodology.
+- [x] Document evaluation results.
+- [x] Record limitations and future improvements.
+- [x] Prepare final project presentation.
+
+[README](README.md) · [Technical report](docs/report.md) · [Slide deck](docs/presentation.html) · [Live dashboard](https://space-craft-anamoly-detection.streamlit.app/)
 
 **Deliverable:** Reproducible anomaly detection pipeline, dashboard and final project report.
 

@@ -1,5 +1,7 @@
 # Local dashboard and inference
 
+The [hosted explorer](https://space-craft-anamoly-detection.streamlit.app/) and local dashboard both read precomputed snapshots. They do not run the neural networks. For the dashboard alone, install requirements.txt. For fresh inference and training, install requirements-training.txt and follow the [data setup guide](../../docs/report.md#reproduce-the-experiment).
+
 From the repository root with the project environment active:
 
     python -m streamlit run dashboard.py --server.address 127.0.0.1
@@ -23,7 +25,7 @@ no labels or refitting required. Offline reconstructions may use later samples.
 The [experiment configuration](../../configs/experiment.json) records the settings
 for the existing run. To rebuild, run these modules via python -m in order:
 src.phase2.reconstruction, src.phase3.baseline, src.phase4.train,
-src.phase4.review, src.phase5.compare. Keep the NASA matching interval fixed
+src.phase4.review, src.phase5.compare, deployment.export. Keep the NASA matching interval fixed
 and rolling history at 250 for the published comparison. Rebuilding replaces
 generated results. Restart Streamlit after changes to clear cached runs.
 Run tests with python -m unittest discover -s tests.

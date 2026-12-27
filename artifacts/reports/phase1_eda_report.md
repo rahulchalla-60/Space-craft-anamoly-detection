@@ -53,11 +53,11 @@ The dataset contains:
 
 | Spacecraft | Number of channels |
 |---|---:|
-| SMAP | 55 |
-| MSL | 27 |
+| SMAP | 54 |
+| MSL layout | 28 |
 | **Total** | **82** |
 
-There are 82 training files and 82 testing files.
+There are 82 training files and 82 testing files. The 55 SMAP and 27 MSL annotation rows count P-2 twice and omit T-10. The dashboard groups unlabelled T-10 with MSL by its 55-feature layout.
 
 The channel names are identifiers such as `P-2`, `S-1`, `E-2`, and `M-1`.
 

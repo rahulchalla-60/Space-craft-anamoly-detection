@@ -1,35 +1,65 @@
-# Python cache files
+# Python, test and build outputs
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
 
-# Virtual environments
+# Local environments and secrets
 .venv/
 venv/
 env/
-.env/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
-# Jupyter checkpoints
-.ipynb_checkpoints/
+# Local tools and operating system files
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
 
-# Raw and processed datasets
-data/
-data/raw/
-data/processed/
-
-# Generated model artifacts
-artifacts/
-models/
+# NASA data, telemetry arrays and local model exports
+/data/
+*.npy
+*.npz
 *.pkl
 *.pickle
 *.joblib
 *.h5
 *.hdf5
+*.pt
+*.pth
 
-# Environment variables and local configuration
-.env
-.env.*
-!.env.example
+# Keep reports and figures; exclude scratch artifacts by default.
+/artifacts/*
+!/artifacts/reports/
+!/artifacts/figures/
+!/artifacts/plots/
 
-# Existing project-local files
-tasks.md
+# Publish evaluation tables, plots and manifests, not per-sample arrays.
+!/artifacts/processed/
+/artifacts/processed/*
+!/artifacts/processed/comparison/
+!/artifacts/processed/evaluation/
+!/artifacts/processed/baseline_v2/
+!/artifacts/processed/reconstruction/
+!/artifacts/processed/lstm/
+
+# Only the three final experiment families should include trained weights.
+/artifacts/processed/lstm/pilot/
+!/artifacts/processed/lstm/individual/*.pt
+!/artifacts/processed/lstm/global/*.pt
+!/artifacts/processed/lstm/multivariate/*.pt

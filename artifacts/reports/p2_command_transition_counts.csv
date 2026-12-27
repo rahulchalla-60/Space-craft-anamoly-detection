@@ -1,0 +1,145 @@
+feature,region,total_transitions,zero_to_one,one_to_zero
+F1,Before anomaly,30,15,15
+F1,Annotation 2 only,6,3,3
+F1,Common overlap,18,9,9
+F1,Annotation 1 only,0,0,0
+F1,Unexamined interval,0,0,0
+F1,After anomaly,0,0,0
+F2,Before anomaly,2,1,1
+F2,Annotation 2 only,2,1,1
+F2,Common overlap,6,3,3
+F2,Annotation 1 only,0,0,0
+F2,Unexamined interval,0,0,0
+F2,After anomaly,0,0,0
+F3,Before anomaly,28,14,14
+F3,Annotation 2 only,4,2,2
+F3,Common overlap,14,7,7
+F3,Annotation 1 only,0,0,0
+F3,Unexamined interval,0,0,0
+F3,After anomaly,0,0,0
+F4,Before anomaly,0,0,0
+F4,Annotation 2 only,0,0,0
+F4,Common overlap,2,1,1
+F4,Annotation 1 only,0,0,0
+F4,Unexamined interval,0,0,0
+F4,After anomaly,0,0,0
+F5,Before anomaly,53,26,27
+F5,Annotation 2 only,10,5,5
+F5,Common overlap,30,15,15
+F5,Annotation 1 only,0,0,0
+F5,Unexamined interval,0,0,0
+F5,After anomaly,0,0,0
+F6,Before anomaly,33,16,17
+F6,Annotation 2 only,6,3,3
+F6,Common overlap,18,9,9
+F6,Annotation 1 only,0,0,0
+F6,Unexamined interval,0,0,0
+F6,After anomaly,0,0,0
+F7,Before anomaly,2,1,1
+F7,Annotation 2 only,0,0,0
+F7,Common overlap,2,1,1
+F7,Annotation 1 only,0,0,0
+F7,Unexamined interval,0,0,0
+F7,After anomaly,0,0,0
+F8,Before anomaly,2,1,1
+F8,Annotation 2 only,0,0,0
+F8,Common overlap,2,1,1
+F8,Annotation 1 only,0,0,0
+F8,Unexamined interval,0,0,0
+F8,After anomaly,0,0,0
+F9,Before anomaly,0,0,0
+F9,Annotation 2 only,0,0,0
+F9,Common overlap,0,0,0
+F9,Annotation 1 only,0,0,0
+F9,Unexamined interval,0,0,0
+F9,After anomaly,0,0,0
+F10,Before anomaly,0,0,0
+F10,Annotation 2 only,0,0,0
+F10,Common overlap,0,0,0
+F10,Annotation 1 only,0,0,0
+F10,Unexamined interval,0,0,0
+F10,After anomaly,0,0,0
+F11,Before anomaly,0,0,0
+F11,Annotation 2 only,0,0,0
+F11,Common overlap,0,0,0
+F11,Annotation 1 only,0,0,0
+F11,Unexamined interval,0,0,0
+F11,After anomaly,0,0,0
+F12,Before anomaly,0,0,0
+F12,Annotation 2 only,0,0,0
+F12,Common overlap,0,0,0
+F12,Annotation 1 only,0,0,0
+F12,Unexamined interval,0,0,0
+F12,After anomaly,0,0,0
+F13,Before anomaly,0,0,0
+F13,Annotation 2 only,0,0,0
+F13,Common overlap,2,1,1
+F13,Annotation 1 only,0,0,0
+F13,Unexamined interval,0,0,0
+F13,After anomaly,0,0,0
+F14,Before anomaly,0,0,0
+F14,Annotation 2 only,0,0,0
+F14,Common overlap,2,1,1
+F14,Annotation 1 only,0,0,0
+F14,Unexamined interval,0,0,0
+F14,After anomaly,0,0,0
+F15,Before anomaly,0,0,0
+F15,Annotation 2 only,0,0,0
+F15,Common overlap,4,2,2
+F15,Annotation 1 only,0,0,0
+F15,Unexamined interval,0,0,0
+F15,After anomaly,0,0,0
+F16,Before anomaly,0,0,0
+F16,Annotation 2 only,0,0,0
+F16,Common overlap,4,2,2
+F16,Annotation 1 only,0,0,0
+F16,Unexamined interval,0,0,0
+F16,After anomaly,0,0,0
+F17,Before anomaly,30,15,15
+F17,Annotation 2 only,4,2,2
+F17,Common overlap,8,4,4
+F17,Annotation 1 only,0,0,0
+F17,Unexamined interval,0,0,0
+F17,After anomaly,0,0,0
+F18,Before anomaly,30,15,15
+F18,Annotation 2 only,4,2,2
+F18,Common overlap,8,4,4
+F18,Annotation 1 only,0,0,0
+F18,Unexamined interval,0,0,0
+F18,After anomaly,0,0,0
+F19,Before anomaly,14,7,7
+F19,Annotation 2 only,2,1,1
+F19,Common overlap,8,4,4
+F19,Annotation 1 only,0,0,0
+F19,Unexamined interval,0,0,0
+F19,After anomaly,0,0,0
+F20,Before anomaly,0,0,0
+F20,Annotation 2 only,0,0,0
+F20,Common overlap,2,1,1
+F20,Annotation 1 only,0,0,0
+F20,Unexamined interval,0,0,0
+F20,After anomaly,0,0,0
+F21,Before anomaly,30,15,15
+F21,Annotation 2 only,4,2,2
+F21,Common overlap,14,7,7
+F21,Annotation 1 only,0,0,0
+F21,Unexamined interval,0,0,0
+F21,After anomaly,0,0,0
+F22,Before anomaly,28,14,14
+F22,Annotation 2 only,4,2,2
+F22,Common overlap,14,7,7
+F22,Annotation 1 only,0,0,0
+F22,Unexamined interval,0,0,0
+F22,After anomaly,0,0,0
+F23,Before anomaly,0,0,0
+F23,Annotation 2 only,0,0,0
+F23,Common overlap,4,2,2
+F23,Annotation 1 only,0,0,0
+F23,Unexamined interval,0,0,0
+F23,After anomaly,0,0,0
+F24,Before anomaly,0,0,0
+F24,Annotation 2 only,0,0,0
+F24,Common overlap,4,2,2
+F24,Annotation 1 only,0,0,0
+F24,Unexamined interval,0,0,0
+F24,After anomaly,0,0,0

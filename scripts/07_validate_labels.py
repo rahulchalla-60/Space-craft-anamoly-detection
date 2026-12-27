@@ -70,6 +70,16 @@ print("=" * 75)
 print("NASA SMAP/MSL LABEL INTEGRITY VALIDATION")
 print("=" * 75)
 
+train_ids = {p.stem for p in (DATA / "train").glob("*.npy")}
+test_ids = {p.stem for p in TEST.glob("*.npy")}
+label_ids = set(df["chan_id"])
+for channel in sorted(test_ids - label_ids):
+    report_issue("Unlabelled test channel", channel, "Exclude from label-based metrics.")
+for channel in sorted(test_ids - train_ids):
+    report_issue("Missing train file", channel, "Test channel has no training data.")
+for channel in sorted(train_ids - test_ids - label_ids):
+    report_issue("Missing test file", channel, "Training channel has no test data.")
+
 
 # --------------------------------------------------
 # 4. DUPLICATE CHANNEL ID VALIDATION
@@ -240,12 +250,11 @@ for _, row in df.iterrows():
 
     sequence_length = data.shape[0]
 
-    for interval, anomaly_class in zip(
-        row["intervals"],
-        row["classes"]
-    ):
+    # Check every interval even when its class annotation is missing.
+    for interval in row["intervals"]:
 
-        if len(interval) != 2:
+        if (not isinstance(interval, (list, tuple)) or len(interval) != 2
+                or any(type(value) is not int for value in interval)):
             invalid_intervals += 1
 
             report_issue(
@@ -255,7 +264,7 @@ for _, row in df.iterrows():
             )
             continue
 
-        start, end = map(int, interval)
+        start, end = interval
 
         if (
             start < 0

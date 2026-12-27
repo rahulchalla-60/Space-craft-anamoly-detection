@@ -1,0 +1,6 @@
+{
+  "width": 32, "stride": 8, "train_fraction": 0.8,
+  "batch": 128, "epochs": 25, "patience": 4, "seed": 42,
+  "learning_rate": 0.003, "hidden": 16, "threads": 2,
+  "quantile": 0.99, "rolling_window": 250
+}

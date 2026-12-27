@@ -1,0 +1,5 @@
+channel,spacecraft,train_shape,test_shape,train_length,test_length,feature_count,anomaly_interval_count,anomaly_classes
+P-2,SMAP,"(2821, 25)","(8209, 25)",2821,8209,25,2,point
+S-1,SMAP,"(2818, 25)","(7331, 25)",2818,7331,25,1,point
+E-2,SMAP,"(2880, 25)","(8532, 25)",2880,8532,25,1,point
+M-1,MSL,"(2209, 55)","(2277, 55)",2209,2277,55,1,contextual

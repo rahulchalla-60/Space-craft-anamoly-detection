@@ -1,0 +1,3 @@
+category,channel,details
+Unlabelled test channel,T-10,Exclude from label-based metrics.
+Duplicate channel ID,P-2,Channel ID occurs in multiple CSV records.

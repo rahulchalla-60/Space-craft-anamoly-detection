@@ -1,5 +1,29 @@
 # Spacecraft Anomaly Detection
 
+## Run the dashboard
+
+With Python 3.11 in a fresh environment, run from the repository root:
+
+    python -m pip install -r requirements.txt
+    python -m streamlit run dashboard.py
+
+For Streamlit Community Cloud, choose branch `main`, entry point `dashboard.py`
+and Python 3.11. The dashboard reads [precomputed snapshots](deployment/data/)
+and tracked evaluation tables. It does not train models or require the original
+dataset, PyTorch, a GPU or API keys. To check the bundle on a clean clone:
+
+    python -m unittest discover -s tests -p test_snapshot.py
+
+## Training and fresh inference
+
+Install `requirements-training.txt` instead for the full local workflow.
+The snapshots contain F0 telemetry and results derived from the
+[NASA SMAP/MSL Telemanom dataset](https://github.com/khundman/telemanom).
+For retraining, restore the original train, test, labels and forecast files
+under `data/` and follow the [pipeline guide](artifacts/reports/phase6_usage.md).
+After regenerating results, run `python -m deployment.export` and update
+the snapshots and evaluation tables together. Keep the original data local.
+
 A machine learning project focused on detecting anomalous behavior in spacecraft telemetry data using NASA's SMAP and MSL datasets.
 
 ## 1. Project Overview

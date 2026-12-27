@@ -3,28 +3,16 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
-import torch
 from typing import cast
 
-from src.phase2.reconstruction import ROOT, CONFIG, OUT as DATA
-from src.phase5.compare import NASA, START, TAIL, OUT as RESULTS
-from src.phase6.inference import MODELS, intervals, predict
+from deployment.snapshot import DATA, RESULTS, START, TAIL, MODELS, intervals, load_channel
 
 st.set_page_config(page_title="Orbit | Telemetry review", layout="wide")
-torch.set_num_threads(CONFIG["threads"])
 
 
 @st.cache_data(max_entries=12)
 def analyze(channel):
-    raw = np.load(ROOT / "data/test" / f"{channel}.npy")
-    runs = {key: predict(channel, raw, key) for key in MODELS}
-    with np.load(DATA / f"{channel}.npz") as archive:
-        labels = archive["labels"] if "labels" in archive else None
-    forecast = np.load(NASA / "y_hat" / f"{channel}.npy")
-    residual = np.abs(raw[START:-TAIL, 0] - forecast)
-    proxy = np.zeros(len(raw), bool)
-    proxy[START:-TAIL] = residual > np.quantile(residual, .99)
-    return runs, labels, proxy
+    return load_channel(channel)
 
 
 manifest = pd.read_csv(DATA / "manifest.csv")
@@ -53,7 +41,7 @@ def comparison_table(frame):
         "tp":"TP", "fp":"FP", "tn":"TN", "fn":"FN"}), width="stretch")
 
 
-st.caption("ORBIT    /    SPACECRAFT TELEMETRY     •     OFFLINE REVIEW")
+st.caption("ORBIT    /    SPACECRAFT TELEMETRY     •     PRECOMPUTED RESULTS")
 st.title("Anomaly explorer")
 st.write("Choose a telemetry stream, then see where a detector’s alerts agree with NASA’s labels.")
 left, middle, right = st.columns([1, 1, 2])

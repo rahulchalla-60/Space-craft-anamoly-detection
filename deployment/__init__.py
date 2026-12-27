@@ -1,0 +1,1 @@
+"""Portable, precomputed dashboard data."""
